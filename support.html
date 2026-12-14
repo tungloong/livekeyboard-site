@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>技术支持 / Support — LiveKeyboard</title>
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink-1: #111113;
+      --ink-2: #5A5A60;
+      --ink-3: #8E8E93;
+      --line: rgba(17, 17, 19, 0.10);
+      --serif: "Source Han Serif CN", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #0D0D0F;
+        --surface: #161619;
+        --ink-1: #F4F3EF;
+        --ink-2: #A6A6AD;
+        --ink-3: #6E6E75;
+        --line: rgba(244, 243, 239, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink-1);
+      font-family: var(--sans);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 22px 72px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-1);
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 18px;
+    }
+    .orb-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, var(--ink-2), var(--ink-1) 70%);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+    nav a { color: var(--ink-2); text-decoration: none; }
+    nav a:hover, nav a.active { color: var(--ink-1); font-weight: 600; }
+    h1 {
+      margin: 34px 0 8px;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .meta { margin: 0 0 22px; font-size: 13.5px; color: var(--ink-2); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+    }
+    h3 {
+      margin: 20px 0 6px;
+      font-family: var(--serif);
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+    p, li { color: var(--ink-2); font-size: 14.5px; }
+    ol, ul { padding-left: 20px; margin: 8px 0; }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--ink-2); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><span class="orb-dot" aria-hidden="true"></span>LiveKeyboard</a>
+      <nav aria-label="Primary">
+        <a href="index.html">概览</a>
+        <a href="privacy.html">隐私政策 / Privacy</a>
+        <a class="active" href="support.html">技术支持 / Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>技术支持 / Support</h1>
+      <p class="meta">LiveKeyboard v1.0.0（代书先生）使用指南与常见问题排查。</p>
+
+      <section class="panel" id="zh">
+        <h2>快速上手（3 步）</h2>
+        <ol>
+          <li><strong>授权麦克风</strong>：打开 LiveKeyboard 主 App，完成第一步麦克风授权。</li>
+          <li><strong>配置语音服务密钥（BYOK）</strong>：默认选择 <strong>MOSS Live</strong>（或切换至 <strong>OpenAI</strong>），粘贴你的官方 API Key 并保存至本机钥匙串。</li>
+          <li><strong>启用键盘与允许完全访问</strong>：前往「系统设置 → 通用 → 键盘 → 键盘 → 添加新键盘 → LiveKeyboard」，开启「允许完全访问」；回到主 App「试写一笔」或备忘录、邮件等应用切换键盘，轻点水墨球即可开始实时语音共写。</li>
+        </ol>
+
+        <h3>为什么需要开启「允许完全访问」？</h3>
+        <p>iOS 要求键盘扩展开启完全访问后，才能通过同组 App Group 与主 App 同步实时草稿、对谈字幕及语音启动指令。本应用不记录常规打字内容，也不设开发者服务器。</p>
+
+        <h3>暂停后是否还会继续录音或上传？</h3>
+        <p>不会。暂停进入待命后立即停止语音上行，不上传也不保存任何声音。你可以随时在主 App 或灵动岛点击「关闭保活」释放后台音频会话。</p>
+
+        <h3>遇到「密钥无效」或「暂未连通」？</h3>
+        <ul>
+          <li>在主 App 右上角「设置」检查当前激活通道与已填 API Key 是否一致且额度有效；</li>
+          <li>确认设备网络可正常访问 MOSS Live 或 OpenAI 官方实时语音端点；</li>
+          <li>重新点击水墨球发起重连。</li>
+        </ul>
+
+        <h3>问题反馈与支持 / Contact</h3>
+        <p>如遇异常或需要协助，请在公开支持仓库提交 Issue：<a href="https://github.com/tungloong/livekeyboard-site/issues" rel="noopener">github.com/tungloong/livekeyboard-site/issues</a>（通常 48 小时内响应）。</p>
+      </section>
+
+      <section class="panel" id="en">
+        <h2>English Support Guide</h2>
+        <ol>
+          <li><strong>Grant Microphone Access</strong> in the LiveKeyboard app.</li>
+          <li><strong>Configure Your API Key (BYOK)</strong>: Choose <strong>MOSS Live</strong> (default) or <strong>OpenAI</strong> and save your official API key locally to the iOS Keychain.</li>
+          <li><strong>Enable Keyboard &amp; Allow Full Access</strong> in <em>Settings → General → Keyboard → Keyboards → Add New Keyboard → LiveKeyboard</em>. Switch to LiveKeyboard in the built-in scratchpad or any app and tap the Ink Orb to speak.</li>
+        </ol>
+
+        <h3>Troubleshooting</h3>
+        <ul>
+          <li><strong>Allow Full Access</strong> is required by iOS solely for local App Group IPC between the keyboard extension and host app. No history is stored.</li>
+          <li><strong>Stopping Background Standby</strong>: Tap <em>Stop Standby</em> in the main app or directly from Dynamic Island / Lock Screen Live Activity.</li>
+          <li><strong>Connection Issues</strong>: Verify your API key and selected provider in Settings, and confirm connectivity to the official MOSS Live or OpenAI Realtime endpoint.</li>
+        </ul>
+
+        <h3>Contact &amp; Bug Reports</h3>
+        <p>Need help or want to report an issue? Open a ticket on our public support tracker: <a href="https://github.com/tungloong/livekeyboard-site/issues" rel="noopener">github.com/tungloong/livekeyboard-site/issues</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>LiveKeyboard Support · iOS 17+</span>
+      <span><a href="index.html">首页</a> · <a href="privacy.html">隐私政策 / Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiveKeyboard · 代书先生 — 随身键盘里的实时语音共写搭档</title>
+  <meta name="description" content="LiveKeyboard（代书先生）是一款运行在 iPhone 键盘里的实时全双工语音共写搭档，支持上下双声字幕、独立稿纸、一键落笔、灵动岛保活与零留痕 BYOK 隐私架构。">
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --surface: #FFFFFF;
+      --soft: rgba(17, 17, 19, 0.045);
+      --ink-1: #111113;
+      --ink-2: #5A5A60;
+      --ink-3: #8E8E93;
+      --line: rgba(17, 17, 19, 0.10);
+      --serif: "Source Han Serif CN", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #0D0D0F;
+        --surface: #161619;
+        --soft: rgba(244, 243, 239, 0.07);
+        --ink-1: #F4F3EF;
+        --ink-2: #A6A6AD;
+        --ink-3: #6E6E75;
+        --line: rgba(244, 243, 239, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink-1);
+      font-family: var(--sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 22px 72px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-1);
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+    .orb-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, var(--ink-2), var(--ink-1) 70%);
+      box-shadow: 0 0 12px rgba(17, 17, 19, 0.25);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+    nav a { color: var(--ink-2); text-decoration: none; }
+    nav a:hover, nav a.active { color: var(--ink-1); font-weight: 600; }
+    .hero { padding: 56px 0 36px; }
+    .orb-hero {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin-bottom: 22px;
+      background: radial-gradient(circle at 36% 32%, var(--ink-2) 0%, var(--ink-1) 58%, transparent 74%);
+      filter: blur(0.4px);
+      opacity: 0.92;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 17px;
+      color: var(--ink-2);
+      max-width: 600px;
+    }
+    .lang-bar {
+      margin-top: 22px;
+      display: inline-flex;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-1);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .pill.primary { background: var(--ink-1); color: var(--canvas); border-color: var(--ink-1); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 28px 0 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .card p { margin: 0; font-size: 14px; color: var(--ink-2); }
+    .section-title {
+      margin: 44px 0 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+    footer a { color: var(--ink-2); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><span class="orb-dot" aria-hidden="true"></span>LiveKeyboard</a>
+      <nav aria-label="Primary">
+        <a class="active" href="index.html">概览</a>
+        <a href="privacy.html">隐私政策 / Privacy</a>
+        <a href="support.html">技术支持 / Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="zh">
+        <div class="orb-hero" aria-hidden="true"></div>
+        <h1>随身键盘里的代书先生。</h1>
+        <p class="lead">在邮件、备忘录或任意聊天输入框切到 LiveKeyboard，轻点水墨球开口聊聊，上下双声实时共写，成稿后一键落笔。</p>
+        <div class="lang-bar">
+          <a class="pill primary" href="support.html">快速上手</a>
+          <a class="pill" href="privacy.html">隐私说明</a>
+          <a class="pill" href="#en">English</a>
+        </div>
+      </section>
+
+      <div class="grid">
+        <article class="card">
+          <h3>上下双声，边聊边改</h3>
+          <p>代书先生在上、你在下，两条独立墨韵轨道自然呈现全双工对谈，随时插话润色语气与结构。</p>
+        </article>
+        <article class="card">
+          <h3>独立稿纸，一键落笔</h3>
+          <p>思源宋体稿纸专注呈现当前成稿，轻点「插入」直落光标处，支持多轮修订撤销与对谈展开回看。</p>
+        </article>
+        <article class="card">
+          <h3>后台保活与灵动岛</h3>
+          <p>切换应用期间语音通道平稳待命，暂停即刻断流不上传声音；灵动岛随时一眼掌控与关闭保活。</p>
+        </article>
+        <article class="card">
+          <h3>自带密钥，零留痕隐私</h3>
+          <p>支持 MOSS Live（默认）与 OpenAI Realtime API。密钥仅存于系统钥匙串，无开发者服务器，不留历史记录。</p>
+        </article>
+      </div>
+
+      <section id="en">
+        <h2 class="section-title">LiveKeyboard: Voice Co-Writer for iOS</h2>
+        <p class="lead" style="font-size:15.5px;">A calm, real-time voice co-writing keyboard built for iPhone. Switch to LiveKeyboard in Notes, Mail, or Messages, tap the monochrome Ink Orb, shape your thoughts aloud, and insert the polished draft in one tap.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Dual-Lane Live Transcript</h3>
+            <p>Separate flowing lanes keep your voice and the assistant's response legible and interruptible at any moment.</p>
+          </article>
+          <article class="card">
+            <h3>Editorial Draft Sheet</h3>
+            <p>Finished copy appears on a focused serif sheet ready for one-tap insertion and instant revision undo.</p>
+          </article>
+          <article class="card">
+            <h3>Bring Your Own Key (BYOK)</h3>
+            <p>Connect directly to MOSS Live (default) or OpenAI Realtime API using your own key stored locally in iOS Keychain—zero developer servers, zero stored history.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>LiveKeyboard v1.0.0 · iOS 17+</span>
+      <span><a href="privacy.html">隐私政策 / Privacy Policy</a> · <a href="support.html">技术支持 / Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>

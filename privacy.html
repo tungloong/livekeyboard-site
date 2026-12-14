@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 / Privacy Policy — LiveKeyboard</title>
+  <style>
+    :root {
+      --canvas: #FAF9F6;
+      --surface: #FFFFFF;
+      --ink-1: #111113;
+      --ink-2: #5A5A60;
+      --ink-3: #8E8E93;
+      --line: rgba(17, 17, 19, 0.10);
+      --serif: "Source Han Serif CN", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #0D0D0F;
+        --surface: #161619;
+        --ink-1: #F4F3EF;
+        --ink-2: #A6A6AD;
+        --ink-3: #6E6E75;
+        --line: rgba(244, 243, 239, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink-1);
+      font-family: var(--sans);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 28px 22px 72px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink-1);
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 18px;
+    }
+    .orb-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, var(--ink-2), var(--ink-1) 70%);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+    nav a { color: var(--ink-2); text-decoration: none; }
+    nav a:hover, nav a.active { color: var(--ink-1); font-weight: 600; }
+    h1 {
+      margin: 34px 0 6px;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .meta { margin: 0 0 18px; font-size: 13px; color: var(--ink-3); }
+    .jump { display: inline-flex; gap: 10px; margin-bottom: 24px; font-size: 13px; }
+    .jump a {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-1);
+      text-decoration: none;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+    }
+    h3 {
+      margin: 22px 0 6px;
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    p, li { color: var(--ink-2); font-size: 14.5px; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: var(--ink-1);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--ink-2); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="index.html"><span class="orb-dot" aria-hidden="true"></span>LiveKeyboard</a>
+      <nav aria-label="Primary">
+        <a href="index.html">概览</a>
+        <a class="active" href="privacy.html">隐私政策 / Privacy</a>
+        <a href="support.html">技术支持 / Support</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>隐私政策 / Privacy Policy</h1>
+      <p class="meta">生效日期 / Effective Date: 2026-12-13 · 适用版本: LiveKeyboard v1.0.0 (iOS)</p>
+      <div class="jump">
+        <a href="#zh">中文版</a>
+        <a href="#en">English</a>
+      </div>
+
+      <section class="panel" id="zh">
+        <h2>中文版</h2>
+        <p>LiveKeyboard（以下简称“本应用”）是一款运行在 iOS 设备上的实时语音共写键盘。我们以“零留痕、不经开发者服务器”为底层原则保护你的声音与文字隐私。</p>
+
+        <h3>1. 零收集与零留痕架构</h3>
+        <ul>
+          <li><strong>无开发者服务器</strong>：本应用不设任何开发者自建后端、用户账号系统、云同步、广告 SDK 或行为统计/崩溃追踪 SDK。</li>
+          <li><strong>不保存对话与草稿历史</strong>：实时字幕与草稿纸仅作当前会话临时展示。主 App 与键盘扩展间优先采用易失性 POSIX 共享内存同步（仅在系统沙盒受限时降级为本机 AES-GCM 瞬态加密缓存文件），并在结束会话或关闭保活时覆写清除。</li>
+          <li><strong>不追踪用户</strong>：本应用不跨 App 追踪，不访问 IDFA（<code>NSPrivacyTracking = false</code>）。</li>
+        </ul>
+
+        <h3>2. BYOK（自带密钥）与第三方官方接口直连</h3>
+        <p>本应用支持用户自行填写 <strong>MOSS Live</strong>（默认，<code>wss://api.mosi.cn/v1/realtime</code>）或 <strong>OpenAI Realtime API</strong>（<code>https://api.openai.com/v1</code>）官方密钥：</p>
+        <ul>
+          <li><strong>本机钥匙串存储</strong>：API Key 仅保存在 iOS Keychain（<code>AfterFirstUnlockThisDeviceOnly</code>），不写入 <code>UserDefaults</code>，也不会发送给开发者。</li>
+          <li><strong>端到端加密直连</strong>：仅当你主动开启实时语音对谈时，麦克风音频流、实时转写与当前草稿正文通过加密通道（TLS/HTTPS/WSS 或 DTLS-SRTP WebRTC）由设备直接发送至你所选择的官方 AI 接口。</li>
+          <li><strong>第三方隐私条款</strong>：你所选择的第三方 AI 服务商对请求数据的处理遵循其各自官方隐私政策；开发者无法查看或获取任何对话内容。</li>
+        </ul>
+
+        <h3>3. 系统权限说明</h3>
+        <ul>
+          <li><strong>麦克风与后台音频</strong>：仅用于实时语音共写及切回其他应用时的后台会话保活；暂停期间不上传、不录制也不保存任何声音，可随时在主 App 或灵动岛一键关闭保活。</li>
+          <li><strong>键盘「允许完全访问」</strong>：仅用于键盘扩展通过同组 App Group（<code>group.com.tenglong.LiveKeyboard</code>）与主 App 同步当前实时草稿与语音控制指令，以及首次冷启动时唤起主 App 音频通道。本应用不会记录常规按键，也不会后台窃取剪贴板。</li>
+          <li><strong>灵动岛与实时活动</strong>：仅在本地展示状态、倒计时与草稿摘要，便于快捷暂停或停止保活。</li>
+        </ul>
+
+        <h3>4. 数据清除与联系我们</h3>
+        <p>你可以随时在主 App「设置」中一键清除保存的 API Key，卸载应用即可彻底移除所有本机配置与钥匙串数据。如有疑问请访问<a href="support.html">技术支持页面</a>或在 <a href="https://github.com/tungloong/livekeyboard-site/issues" rel="noopener">GitHub Issues</a> 提交反馈。</p>
+      </section>
+
+      <section class="panel" id="en">
+        <h2>English Version</h2>
+        <p>LiveKeyboard ("the App") is a real-time voice co-writing keyboard for iOS engineered with a <strong>zero-history, no-developer-server</strong> architecture.</p>
+
+        <h3>1. No Developer Data Collection</h3>
+        <ul>
+          <li><strong>No Developer Backend</strong>: No developer-hosted servers, accounts, analytics, advertising networks, or third-party tracking SDKs.</li>
+          <li><strong>Zero Persisted History</strong>: Live transcripts and drafts exist only during the active session. Sync between the host app and keyboard extension uses volatile POSIX shared memory (or an ephemeral AES-GCM encrypted local cache slot if shared memory is sandbox-restricted), wiped and unlinked when standby stops.</li>
+          <li><strong>No Tracking</strong>: We do not track you across apps or websites and never access IDFA (<code>NSPrivacyTracking = false</code>).</li>
+        </ul>
+
+        <h3>2. Bring Your Own Key (BYOK) Direct Connections</h3>
+        <ul>
+          <li><strong>On-Device Keychain</strong>: Your MOSS Live or OpenAI API key is encrypted locally in the iOS Keychain (<code>AfterFirstUnlockThisDeviceOnly</code>) and never sent to the developer.</li>
+          <li><strong>Direct-to-Provider Transport</strong>: Only while an active voice co-writing session is running are audio and active draft context transmitted directly from your iPhone to your chosen official provider (MOSS Live or OpenAI) over encrypted HTTPS/WSS or DTLS-SRTP WebRTC.</li>
+          <li><strong>Third-Party Governance</strong>: Processing by MOSS or OpenAI is governed by their respective privacy policies. The developer has no access to your sessions.</li>
+        </ul>
+
+        <h3>3. Permissions</h3>
+        <ul>
+          <li><strong>Microphone &amp; Background Audio</strong>: Used solely for active live voice co-writing and maintaining standby continuity across apps. While paused, zero audio is recorded, uploaded, or stored.</li>
+          <li><strong>Keyboard "Allow Full Access"</strong>: Required by iOS solely for local App Group (<code>group.com.tenglong.LiveKeyboard</code>) sync with the host app and launching the audio session. LiveKeyboard never logs keystrokes or silently reads clipboard contents.</li>
+        </ul>
+
+        <h3>4. Data Control &amp; Contact</h3>
+        <p>Clear your API key anytime in <strong>Settings</strong>, or uninstall the App to remove all local state. For privacy questions, visit our <a href="support.html">Support page</a> or open a ticket on <a href="https://github.com/tungloong/livekeyboard-site/issues" rel="noopener">GitHub Issues</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>LiveKeyboard · Zero-History Voice Co-Writing</span>
+      <span><a href="index.html">首页</a> · <a href="support.html">技术支持 / Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>
